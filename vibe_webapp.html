@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vibe Club — мини-приложение</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Telegram WebApp JS -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #050509;
+      color: #fff;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: radial-gradient(circle at top, #28284a 0, #050509 45%);
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(10, 10, 20, 0.9);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(16px);
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tagline {
+      font-size: 14px;
+      color: #ffeb8a;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(255, 255, 255, 0.06);
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .badge-dot.green {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+    .badge-dot.pink {
+      background: #fb7185;
+      box-shadow: 0 0 8px #fb7185;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .text {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #e5e7eb;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .pill {
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pill-label {
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+    .pill-value {
+      font-weight: 500;
+    }
+    .map-wrapper {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 10px 0 6px;
+    }
+    iframe {
+      border: 0;
+      width: 100%;
+      height: 220px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #e11d48);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(248, 113, 113, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+    }
+    small {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Основная карточка клуба -->
+    <div class="card">
+      <div class="tagline">Night club · Moscow</div>
+      <h1>Vibe Club</h1>
+      <div class="badge">
+        <span class="badge-dot green"></span>
+        Открыт в пятницу и субботу
+      </div>
+      <div class="badge">
+        <span class="badge-dot pink"></span>
+        800 м², танцпол + VIP
+      </div>
+
+      <p class="text" style="margin-top: 10px;">
+        Vibe — ночной клуб недалеко от м. «Савёловская». Лофт-пространство примерно на 800 м²: большой танцпол,
+        VIP-зона, бар с демократичными ценами и регулярные выступления артистов. Атмосфера заточена под вечеринки до утра.
+      </p>
+
+      <div class="grid">
+        <div class="pill">
+          <span class="pill-label">Адрес</span>
+          <span class="pill-value">Москва, Бутырская 46, стр. 1</span>
+          <small>5–10 минут пешком от м. «Савёловская»</small>
+        </div>
+        <div class="pill">
+          <span class="pill-label">График</span>
+          <span class="pill-value">Пт–Сб: 22:30–06:00</span>
+          <small>FREE + FC/DC на входе</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карта и навигация -->
+    <div class="card">
+      <div class="section-title">Как добраться</div>
+      <p class="text">
+        Удобнее всего идти от станции метро «Савёловская». Клуб находится во дворе бизнес-квартала на Бутырской улице.
+      </p>
+
+      <div class="map-wrapper">
+        <!-- Встроенная Яндекс-карта по адресу Vibe -->
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?um=constructor%3A9f1b0f0a1b2b3c7e1fe-demo&amp;source=constructor&ll=37.5865%2C55.7995&z=16"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-primary" id="openMaps">
+          Открыть в Яндекс.Картах
+        </button>
+        <button class="btn btn-outline" id="openTaxi">
+          Доехать на такси
+        </button>
+      </div>
+    </div>
+
+    <!-- Контакты и соцсети -->
+    <div class="card">
+      <div class="section-title">Контакты</div>
+      <p class="text">
+        Телефон для брони столов: <b>+7&nbsp;980&nbsp;888-88-46</b><br />
+        Официальный сайт: <b>vibetusa.ru</b>
+      </p>
+
+      <div class="chips">
+        <span class="chip">Free-bar для девушек до 00:00</span>
+        <span class="chip">Тематические вечеринки</span>
+        <span class="chip">Шоу-программы и артисты</span>
+      </div>
+
+      <div class="buttons" style="margin-top: 14px;">
+        <button class="btn btn-outline" id="openSite">
+          Открыть сайт
+        </button>
+        <button class="btn btn-outline" id="openInst">
+          Instagram / VK
+        </button>
+      </div>
+      <p class="text" style="margin-top: 12px;">
+        <small>Информация собрана из открытых источников: официальный сайт клуба и карты сервисов.</small>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.expand(); // раскрываем мини-приложение на полный экран
+      tg.MainButton.hide();
+    }
+
+    const addressUrl = "https://yandex.ru/maps/org/vibe/25025492016/"; // Vibe на Яндекс.Картах :contentReference[oaicite:0]{index=0}
+    const taxiUrl = "https://3.redirect.appmetrica.yandex.com/route?to=55.7995,37.5865&ref=telegram_vibe";
+    const siteUrl = "https://vibetusa.ru/"; // официальный сайт клуба :contentReference[oaicite:1]{index=1}
+    const socialUrl = "https://www.instagram.com/vibetusa/"; // соцсети клуба :contentReference[oaicite:2]{index=2}
+
+    document.getElementById("openMaps").onclick = () => {
+      if (tg) tg.openLink(addressUrl);
+      else window.open(addressUrl, "_blank");
+    };
+
+    document.getElementById("openTaxi").onclick = () => {
+      if (tg) tg.openLink(taxiUrl);
+      else window.open(addressUrl, "_blank");
+    };
+
+    document.getElementById("openSite").onclick = () => {
+      if (tg) tg.openLink(siteUrl);
+      else window.open(siteUrl, "_blank");
+    };
+
+    document.getElementById("openInst").onclick = () => {
+      if (tg) tg.openLink(socialUrl);
+      else window.open(socialUrl, "_blank");
+    };
+  </script>
+</body>
+</html>
